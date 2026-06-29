@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Tea Order 三語點餐 / Đặt Trà Sữa</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#fff7f0;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1{
+text-align:center;
+color:#8B4513;
+}
+
+.section{
+margin-top:25px;
+padding:15px;
+background:#fff0da;
+border-radius:15px;
+}
+
+h2{
+color:#6b3f1d;
+}
+
+label{
+display:block;
+margin:10px 0;
+font-size:18px;
+}
+
+select{
+width:100%;
+padding:10px;
+font-size:18px;
+border-radius:10px;
+}
+
+.checkbox{
+margin:8px 0;
+}
+
+.summary{
+margin-top:25px;
+padding:20px;
+background:#dfffe2;
+border-radius:15px;
+font-size:20px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+font-size:22px;
+background:#ff8c42;
+border:none;
+color:white;
+border-radius:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff6f00;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#cc0000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧋 Bubble Tea 點餐 / Đặt Trà Sữa</h1>
+
+<div class="section">
+
+<h2>🥤 Drink 飲料 Loại nước</h2>
+
+<select id="drink">
+
+<option value="60">
+Classic Milk Tea
+｜珍珠奶茶
+｜Trà sữa truyền thống
+</option>
+
+<option value="65">
+Green Milk Tea
+｜綠奶茶
+｜Trà sữa trà xanh
+</option>
+
+<option value="70">
+Brown Sugar Milk
+｜黑糖鮮奶
+｜Sữa tươi đường đen
+</option>
+
+<option value="75">
+Taro Milk Tea
+｜芋頭奶茶
+｜Trà sữa khoai môn
+</option>
+
+<option value="80">
+Mango Green Tea
+｜芒果綠茶
+｜Trà xanh xoài
+</option>
+
+</select>
+
+</div>
+
+<div class="section">
+
+<h2>📏 Size 大小 Kích cỡ</h2>
+
+<label><input type="radio" name="size" value="0" checked>
+Medium 中杯 Vừa
+</label>
+
+<label><input type="radio" name="size" value="10">
+Large 大杯 Lớn (+10)
+</label>
+
+</div>
+
+<div class="section">
+
+<h2>🧊 Ice 冰塊 Đá</h2>
+
+<select id="ice">
+
+<option>Normal Ice 正常冰 Đá bình thường</option>
+<option>Less Ice 少冰 Ít đá</option>
+<option>No Ice 去冰 Không đá</option>
+<option>Hot 熱 Nóng</option>
+
+</select>
+
+</div>
+
+<div class="section">
+
+<h2>🍬 Sugar 糖度 Đường</h2>
+
+<select id="sugar">
+
+<option>100% 全糖 100%</option>
+<option>70% 少糖 70%</option>
+<option>50% 半糖 50%</option>
+<option>30% 微糖 30%</option>
+<option>0% 無糖 Không đường</option>
+
+</select>
+
+</div>
+
+<div class="section">
+
+<h2>🧋 Toppings 配料 Topping</h2>
+
+<label class="checkbox">
+<input type="checkbox" value="10">
+Pearls 珍珠 Trân châu (+10)
+</label>
+
+<label class="checkbox">
+<input type="checkbox" value="10">
+Coconut Jelly 椰果 Thạch dừa (+10)
+</label>
+
+<label class="checkbox">
+<input type="checkbox" value="15">
+Pudding 布丁 Pudding (+15)
+</label>
+
+<label class="checkbox">
+<input type="checkbox" value="15">
+Grass Jelly 仙草 Sương sáo (+15)
+</label>
+
+<label class="checkbox">
+<input type="checkbox" value="15">
+Cheese Foam 奶蓋 Kem cheese (+15)
+</label>
+
+</div>
+
+<button onclick="calculate()">
+🛒 Place Order
+送出點餐
+Đặt món
+</button>
+
+<div class="summary" id="summary">
+
+Please choose your drink.
+<br>
+請選擇您的飲料。
+<br>
+Vui lòng chọn đồ uống.
+
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let drink=document.getElementById("drink");
+let drinkName=drink.options[drink.selectedIndex].text;
+
+let total=parseInt(drink.value);
+
+let size=document.querySelector('input[name="size"]:checked');
+total+=parseInt(size.value);
+
+let toppings=[];
+
+document.querySelectorAll('input[type="checkbox"]:checked').forEach(function(box){
+
+total+=parseInt(box.value);
+
+toppings.push(box.parentElement.innerText);
+
+});
+
+document.getElementById("summary").innerHTML=
+
+"<h2>🧾 Order Summary 點餐內容 Chi tiết đơn hàng</h2>"
+
++
+
+"<b>🥤 Drink 飲料 Nước:</b><br>"+drinkName
+
++
+
+"<br><br><b>🧊 Ice 冰塊 Đá:</b><br>"+document.getElementById("ice").value
+
++
+
+"<br><br><b>🍬 Sugar 糖度 Đường:</b><br>"+document.getElementById("sugar").value
+
++
+
+"<br><br><b>🧋 Toppings 配料 Topping:</b><br>"+
+
+(toppings.length? toppings.join("<br>"):"None 無 Không")
+
++
+
+"<br><br><div class='price'>💰 Total 總共 Tổng cộng: NT$"+total+"</div>";
+
+}
+
+</script>
+
+</body>
+</html>
